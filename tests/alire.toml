@@ -1,0 +1,17 @@
+name = "exponentialcms_client_tests"
+description = "The tests of exponentialcms_client against the mock of the API"
+version = "0.0.1"
+authors = ["7x (se7enx.com)"]
+maintainers = ["7x <info@se7enx.com>"]
+licenses = "MIT OR LGPL-2.1-or-later OR GPL-2.0-or-later"
+executables = ["test_client", "children", "consumer"]
+project-files = ["exponentialcms_client_tests.gpr"]
+
+[configuration]
+disabled = true
+
+[[depends-on]]
+exponentialcms_client = "*"
+
+[[pins]]
+exponentialcms_client = { path = ".." }

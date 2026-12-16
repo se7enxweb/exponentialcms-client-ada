@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # The contract in schema/ is valid OpenAPI 3.1 and the generated code is what it generates.
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openapi-spec-validator==0.7.2
+      - run: python3 scripts/validate.py
+      - run: scripts/generate.sh
+      - name: The generated client is current
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then git status --short | head -40; git diff | head -200; echo "::error::run scripts/generate.sh and commit the result"; exit 1; fi
+
+  # The crate with the newest GNAT of Alire, its tests against the mock of the API, the example and a program
+  # that takes the crate as a dependency (tests/alire.toml pins it by path, as a project of yours would).
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: The system libraries of AWS (OpenSSL) and make
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libssl-dev make
+      - uses: alire-project/setup-alire@v6
+        with:
+          toolchain: gnat_native gprbuild
+      - name: The builds of the dependencies, kept between runs
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/alire/builds
+          key: alire-builds-${{ runner.os }}-${{ hashFiles('alire.toml', 'tests/alire.toml') }}
+      - name: alr build of the crate
+        run: alr -n build
+      - name: alr build of the tests, the example and the consumer
+        working-directory: tests
+        run: alr -n build
+      - name: The mock of the API
+        run: |
+          python tests/mock_server.py mock-port.txt > mock.log 2>&1 &
+          for _ in $(seq 1 120); do [ -s mock-port.txt ] && break; sleep 0.5; done
+          [ -s mock-port.txt ] || { cat mock.log; echo "::error::the mock did not start"; exit 1; }
+          echo "MOCK_URL=http://127.0.0.1:$(cat mock-port.txt)" >> "$GITHUB_ENV"
+      - name: The tests against the mock
+        run: tests/bin/test_client tests/fixtures "$MOCK_URL"
+      - name: The example against the mock
+        run: tests/bin/children "$MOCK_URL/api/content/v1" 2 eng-GB | tee children.txt && test "$(wc -l < children.txt)" -eq 4
+      - name: The consumer
+        run: tests/bin/consumer
+      - name: The log of the mock
+        if: always()
+        run: cat mock.log || true

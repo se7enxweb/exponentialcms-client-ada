@@ -1,0 +1,56 @@
+name: Release
+
+# A tag v<version> on main whose version is the one in alire.toml becomes a GitHub release with the source archive.
+# A published version is never changed or replaced; the next fix is the next version (the last position counts on:
+# 0.0.9, 0.0.10). The Alire index takes a version from its tag (alr publish, see OWNER-CHECKLIST.md).
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'The existing tag v<version> to release'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.inputs.tag || github.ref }}
+      - name: The tag being released
+        run: |
+          echo "TAG=${{ github.event.inputs.tag || github.ref_name }}" >> "$GITHUB_ENV"
+          echo "VERSION=$(sed -n 's/^version = "\(.*\)"$/\1/p' alire.toml | head -1)" >> "$GITHUB_ENV"
+      - name: The tag is on main and is the version of alire.toml, the project file and the code
+        run: |
+          if [ "$TAG" != "v$VERSION" ]; then echo "::error::the tag $TAG is not v$VERSION"; exit 1; fi
+          grep -q "Library_Version : constant String := \"$VERSION\";" src/exponentialcms.ads || { echo "::error::src/exponentialcms.ads is not $VERSION"; exit 1; }
+          grep -q "for Library_Version use \"$VERSION\";" exponentialcms_client.gpr || { echo "::error::exponentialcms_client.gpr is not $VERSION"; exit 1; }
+          git fetch --quiet origin main
+          git merge-base --is-ancestor "$(git rev-parse HEAD)" origin/main || { echo "::error::the tag is not on main"; exit 1; }
+      - name: The source archive of the tag
+        run: |
+          git archive --format=tar.gz --prefix="exponentialcms-client-ada-$VERSION/" -o "exponentialcms-client-ada-$VERSION.tar.gz" "$TAG"
+          sha512sum "exponentialcms-client-ada-$VERSION.tar.gz" | tee "exponentialcms-client-ada-$VERSION.tar.gz.sha512"
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 && { echo "the release exists"; exit 0; }
+          notes=$(awk "/^## $VERSION\$/{f=1;next} /^## /{f=0} f" CHANGELOG.md)
+          notes="$notes
+
+          \`\`\`toml
+          # alire.toml of your crate; until the crate is in the Alire index:
+          # alr with exponentialcms_client --use=https://github.com/${{ github.repository }} --commit=$(git rev-list -n 1 "$TAG")
+          [[depends-on]]
+          exponentialcms_client = \"^$VERSION\"
+          \`\`\`"
+          gh release create "$TAG" --title "$TAG" --notes "$notes" "exponentialcms-client-ada-$VERSION.tar.gz" "exponentialcms-client-ada-$VERSION.tar.gz.sha512"
