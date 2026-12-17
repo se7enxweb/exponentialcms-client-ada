@@ -1,5 +1,5 @@
 name = "exponentialcms_client"
-description = "Client of the Exponential CMS content REST API, generated from the headless contract"
+description = "Client of the Exponential CMS content REST API (headless contract)"
 long-description = """
 The Ada client of the Exponential content REST API (/api/content/v1), generated from the kernel's headless
 contract (OpenAPI 3.1): a record for every schema of the contract with its decoder (GNATCOLL.JSON), and a

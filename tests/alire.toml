@@ -1,5 +1,5 @@
 name = "exponentialcms_client_tests"
-description = "The tests of exponentialcms_client against the mock of the API"
+description = "Tests of exponentialcms_client against a mock of the API"
 version = "0.0.1"
 authors = ["7x (se7enx.com)"]
 maintainers = ["7x <info@se7enx.com>"]
