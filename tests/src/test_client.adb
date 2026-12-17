@@ -116,11 +116,11 @@ procedure Test_Client is
          Page : constant Models.Content_Page :=
            Client.List_Children
              (2,
-              Limit       => Some (2),
-              Sort        => Models.Some (Models.NAME),
-              Order       => Models.Some (Models.DESC),
+              Limit       => Given (2),
+              Sort        => Models.Given (Models.NAME),
+              Order       => Models.Given (Models.DESC),
               Class       => "article,folder",
-              Depth       => Some (2),
+              Depth       => Given (2),
               Diagnostics => Diag'Access);
          First   : constant Models.Content := Page.Items.First_Element;
          Image   : Models.Image;
@@ -200,7 +200,7 @@ procedure Test_Client is
       end;
       declare
          Page : constant Models.Content_Page :=
-           Client.Search ("hello world", Parent_Location_Id => Some (2), Cursor => "ZXhwOjk=");
+           Client.Search ("hello world", Parent_Location_Id => Given (2), Cursor => "ZXhwOjk=");
       begin
          Check_Equal (Long_Long_Integer (Page.Items.Length), 2, "search items");
       end;

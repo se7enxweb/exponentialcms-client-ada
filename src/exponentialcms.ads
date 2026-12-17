@@ -66,11 +66,11 @@ package Exponentialcms is
       end case;
    end record;
 
-   function Some (Value : String) return Optional_String is
+   function Given (Value : String) return Optional_String is
      ((Present => True, Value => To_Unbounded_String (Value)));
-   function Some (Value : Long_Long_Integer) return Optional_Integer is ((Present => True, Value => Value));
-   function Some (Value : Long_Float) return Optional_Float is ((Present => True, Value => Value));
-   function Some (Value : Boolean) return Optional_Boolean is ((Present => True, Value => Value));
+   function Given (Value : Long_Long_Integer) return Optional_Integer is ((Present => True, Value => Value));
+   function Given (Value : Long_Float) return Optional_Float is ((Present => True, Value => Value));
+   function Given (Value : Boolean) return Optional_Boolean is ((Present => True, Value => Value));
 
    function Value_Or (Item : Optional_String; Default : String := "") return String is
      (if Item.Present then To_String (Item.Value) else Default);

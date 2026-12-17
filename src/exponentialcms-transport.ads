@@ -3,8 +3,6 @@
 --  API.Client, and Response_Meta and Diagnostics to read what an answer said.
 
 with Ada.Exceptions;
-with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
-with GNATCOLL.JSON;         use GNATCOLL.JSON;
 with Exponentialcms.Models;
 
 package Exponentialcms.Transport is

@@ -394,8 +394,6 @@ def models_spec(contract):
         "--  answer; Get_Field reads one as a record (or a vector of records) of this package.",
         "",
         "with Ada.Containers.Vectors;",
-        "with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;",
-        "with GNATCOLL.JSON;         use GNATCOLL.JSON;",
         "",
         "package Exponentialcms.Models is",
         "",
@@ -433,10 +431,15 @@ def models_spec(contract):
             if data["decode"]:
                 out.append(f"   function Decode_{data['name']} (V : JSON_Value; Where : String := \"{data['name']}\")")
                 out.append(f"     return {data['name']};")
-            out.append(f"   function Some (Value : {inner}) return {data['name']} is ((Present => True, Value => Value));")
+            out.append(f"   function Given (Value : {inner}) return {data['name']} is ((Present => True, Value => Value));")
         elif kind == "vector":
             item = data["item"].name
-            out.append(f"   package {data['package']} is new Ada.Containers.Vectors (Positive, {item});")
+            if data["item"].stem.endswith("_Vector"):
+                inner_package = data["item"].stem + "s"
+                out.append(f"   package {data['package']} is new Ada.Containers.Vectors")
+                out.append(f"     (Positive, {item}, \"=\" => {inner_package}.\"=\");")
+            else:
+                out.append(f"   package {data['package']} is new Ada.Containers.Vectors (Positive, {item});")
             out.append(f"   subtype {data['name']} is {data['package']}.Vector;")
             out.append(f"   function Decode_{data['name']} (V : JSON_Value; Where : String := \"{data['name']}\")")
             out.append(f"     return {data['name']};")
@@ -613,7 +616,7 @@ def client_spec(contract, operations):
         "--  The operations of the contract: one function of Client per operation.",
         "--",
         "--  The required parameters come first; the optional ones have defaults (\"\" for a string, (Present =>",
-        "--  False) for the others; Exponentialcms.Some (2) or Models.Some (Models.NAME) sets one). Meta receives",
+        "--  False) for the others; Exponentialcms.Given (2) or Models.Given (Models.NAME) sets one). Meta receives",
         "--  the headers of the answer; an error answer raises an exception of Exponentialcms (Not_Found ...)",
         "--  after filling Diagnostics with its status, problem details and headers.",
         "",
@@ -658,8 +661,6 @@ def client_spec(contract, operations):
 def client_body(contract, operations):
     out = [HEADER.format(hash=contract.hash)]
     out += [
-        "with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;",
-        "",
         "package body Exponentialcms.API is",
         "",
         "   function Create",

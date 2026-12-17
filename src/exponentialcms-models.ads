@@ -8,8 +8,6 @@
 --  answer; Get_Field reads one as a record (or a vector of records) of this package.
 
 with Ada.Containers.Vectors;
-with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
-with GNATCOLL.JSON;         use GNATCOLL.JSON;
 
 package Exponentialcms.Models is
 
@@ -31,7 +29,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Author (V : JSON_Value; Where : String := "Optional_Author")
      return Optional_Author;
-   function Some (Value : Author) return Optional_Author is ((Present => True, Value => Value));
+   function Given (Value : Author) return Optional_Author is ((Present => True, Value => Value));
 
    package Author_Vectors is new Ada.Containers.Vectors (Positive, Author);
    subtype Author_Vector is Author_Vectors.Vector;
@@ -60,7 +58,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Binary_File (V : JSON_Value; Where : String := "Optional_Binary_File")
      return Optional_Binary_File;
-   function Some (Value : Binary_File) return Optional_Binary_File is ((Present => True, Value => Value));
+   function Given (Value : Binary_File) return Optional_Binary_File is ((Present => True, Value => Value));
 
    package Binary_File_Vectors is new Ada.Containers.Vectors (Positive, Binary_File);
    subtype Binary_File_Vector is Binary_File_Vectors.Vector;
@@ -98,7 +96,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Location (V : JSON_Value; Where : String := "Optional_Location")
      return Optional_Location;
-   function Some (Value : Location) return Optional_Location is ((Present => True, Value => Value));
+   function Given (Value : Location) return Optional_Location is ((Present => True, Value => Value));
 
    package Location_Vectors is new Ada.Containers.Vectors (Positive, Location);
    subtype Location_Vector is Location_Vectors.Vector;
@@ -141,7 +139,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Content_Base (V : JSON_Value; Where : String := "Optional_Content_Base")
      return Optional_Content_Base;
-   function Some (Value : Content_Base) return Optional_Content_Base is ((Present => True, Value => Value));
+   function Given (Value : Content_Base) return Optional_Content_Base is ((Present => True, Value => Value));
 
    package Content_Base_Vectors is new Ada.Containers.Vectors (Positive, Content_Base);
    subtype Content_Base_Vector is Content_Base_Vectors.Vector;
@@ -167,7 +165,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Selection_Option (V : JSON_Value; Where : String := "Optional_Selection_Option")
      return Optional_Selection_Option;
-   function Some (Value : Selection_Option) return Optional_Selection_Option is ((Present => True, Value => Value));
+   function Given (Value : Selection_Option) return Optional_Selection_Option is ((Present => True, Value => Value));
 
    package Selection_Option_Vectors is new Ada.Containers.Vectors (Positive, Selection_Option);
    subtype Selection_Option_Vector is Selection_Option_Vectors.Vector;
@@ -195,7 +193,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Content_Class_Field (V : JSON_Value; Where : String := "Optional_Content_Class_Field")
      return Optional_Content_Class_Field;
-   function Some (Value : Content_Class_Field) return Optional_Content_Class_Field is ((Present => True, Value => Value));
+   function Given (Value : Content_Class_Field) return Optional_Content_Class_Field is ((Present => True, Value => Value));
 
    package Content_Class_Field_Vectors is new Ada.Containers.Vectors (Positive, Content_Class_Field);
    subtype Content_Class_Field_Vector is Content_Class_Field_Vectors.Vector;
@@ -224,7 +222,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Content_Class (V : JSON_Value; Where : String := "Optional_Content_Class")
      return Optional_Content_Class;
-   function Some (Value : Content_Class) return Optional_Content_Class is ((Present => True, Value => Value));
+   function Given (Value : Content_Class) return Optional_Content_Class is ((Present => True, Value => Value));
 
    package Content_Class_Vectors is new Ada.Containers.Vectors (Positive, Content_Class);
    subtype Content_Class_Vector is Content_Class_Vectors.Vector;
@@ -246,7 +244,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Content_Class_List (V : JSON_Value; Where : String := "Optional_Content_Class_List")
      return Optional_Content_Class_List;
-   function Some (Value : Content_Class_List) return Optional_Content_Class_List is ((Present => True, Value => Value));
+   function Given (Value : Content_Class_List) return Optional_Content_Class_List is ((Present => True, Value => Value));
 
    package Content_Class_List_Vectors is new Ada.Containers.Vectors (Positive, Content_Class_List);
    subtype Content_Class_List_Vector is Content_Class_List_Vectors.Vector;
@@ -269,7 +267,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Page_Links (V : JSON_Value; Where : String := "Optional_Page_Links")
      return Optional_Page_Links;
-   function Some (Value : Page_Links) return Optional_Page_Links is ((Present => True, Value => Value));
+   function Given (Value : Page_Links) return Optional_Page_Links is ((Present => True, Value => Value));
 
    package Page_Links_Vectors is new Ada.Containers.Vectors (Positive, Page_Links);
    subtype Page_Links_Vector is Page_Links_Vectors.Vector;
@@ -297,7 +295,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Content_Page (V : JSON_Value; Where : String := "Optional_Content_Page")
      return Optional_Content_Page;
-   function Some (Value : Content_Page) return Optional_Content_Page is ((Present => True, Value => Value));
+   function Given (Value : Content_Page) return Optional_Content_Page is ((Present => True, Value => Value));
 
    package Content_Page_Vectors is new Ada.Containers.Vectors (Positive, Content_Page);
    subtype Content_Page_Vector is Content_Page_Vectors.Vector;
@@ -325,7 +323,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Content_Reference (V : JSON_Value; Where : String := "Optional_Content_Reference")
      return Optional_Content_Reference;
-   function Some (Value : Content_Reference) return Optional_Content_Reference is ((Present => True, Value => Value));
+   function Given (Value : Content_Reference) return Optional_Content_Reference is ((Present => True, Value => Value));
 
    package Content_Reference_Vectors is new Ada.Containers.Vectors (Positive, Content_Reference);
    subtype Content_Reference_Vector is Content_Reference_Vectors.Vector;
@@ -348,7 +346,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Country (V : JSON_Value; Where : String := "Optional_Country")
      return Optional_Country;
-   function Some (Value : Country) return Optional_Country is ((Present => True, Value => Value));
+   function Given (Value : Country) return Optional_Country is ((Present => True, Value => Value));
 
    package Country_Vectors is new Ada.Containers.Vectors (Positive, Country);
    subtype Country_Vector is Country_Vectors.Vector;
@@ -372,7 +370,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Currency_Price (V : JSON_Value; Where : String := "Optional_Currency_Price")
      return Optional_Currency_Price;
-   function Some (Value : Currency_Price) return Optional_Currency_Price is ((Present => True, Value => Value));
+   function Given (Value : Currency_Price) return Optional_Currency_Price is ((Present => True, Value => Value));
 
    package Currency_Price_Vectors is new Ada.Containers.Vectors (Positive, Currency_Price);
    subtype Currency_Price_Vector is Currency_Price_Vectors.Vector;
@@ -394,7 +392,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Enhanced_Link_Type_Value (V : JSON_Value; Where : String := "Optional_Enhanced_Link_Type_Value")
      return Optional_Enhanced_Link_Type_Value;
-   function Some (Value : Enhanced_Link_Type_Value) return Optional_Enhanced_Link_Type_Value is ((Present => True, Value => Value));
+   function Given (Value : Enhanced_Link_Type_Value) return Optional_Enhanced_Link_Type_Value is ((Present => True, Value => Value));
 
    --  An enhanced link field (ngenhancedlink): a link to content of the site or to an address outside it.
    type Enhanced_Link is record
@@ -421,7 +419,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Enhanced_Link (V : JSON_Value; Where : String := "Optional_Enhanced_Link")
      return Optional_Enhanced_Link;
-   function Some (Value : Enhanced_Link) return Optional_Enhanced_Link is ((Present => True, Value => Value));
+   function Given (Value : Enhanced_Link) return Optional_Enhanced_Link is ((Present => True, Value => Value));
 
    package Enhanced_Link_Vectors is new Ada.Containers.Vectors (Positive, Enhanced_Link);
    subtype Enhanced_Link_Vector is Enhanced_Link_Vectors.Vector;
@@ -444,7 +442,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Enum_Value (V : JSON_Value; Where : String := "Optional_Enum_Value")
      return Optional_Enum_Value;
-   function Some (Value : Enum_Value) return Optional_Enum_Value is ((Present => True, Value => Value));
+   function Given (Value : Enum_Value) return Optional_Enum_Value is ((Present => True, Value => Value));
 
    package Enum_Value_Vectors is new Ada.Containers.Vectors (Positive, Enum_Value);
    subtype Enum_Value_Vector is Enum_Value_Vectors.Vector;
@@ -468,7 +466,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Geo_Location (V : JSON_Value; Where : String := "Optional_Geo_Location")
      return Optional_Geo_Location;
-   function Some (Value : Geo_Location) return Optional_Geo_Location is ((Present => True, Value => Value));
+   function Given (Value : Geo_Location) return Optional_Geo_Location is ((Present => True, Value => Value));
 
    package Geo_Location_Vectors is new Ada.Containers.Vectors (Positive, Geo_Location);
    subtype Geo_Location_Vector is Geo_Location_Vectors.Vector;
@@ -491,7 +489,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Image_Focal_Point (V : JSON_Value; Where : String := "Optional_Image_Focal_Point")
      return Optional_Image_Focal_Point;
-   function Some (Value : Image_Focal_Point) return Optional_Image_Focal_Point is ((Present => True, Value => Value));
+   function Given (Value : Image_Focal_Point) return Optional_Image_Focal_Point is ((Present => True, Value => Value));
 
    package Image_Focal_Point_Vectors is new Ada.Containers.Vectors (Positive, Image_Focal_Point);
    subtype Image_Focal_Point_Vector is Image_Focal_Point_Vectors.Vector;
@@ -517,7 +515,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Image_Variation (V : JSON_Value; Where : String := "Optional_Image_Variation")
      return Optional_Image_Variation;
-   function Some (Value : Image_Variation) return Optional_Image_Variation is ((Present => True, Value => Value));
+   function Given (Value : Image_Variation) return Optional_Image_Variation is ((Present => True, Value => Value));
 
    package Image_Variation_Vectors is new Ada.Containers.Vectors (Positive, Image_Variation);
    subtype Image_Variation_Vector is Image_Variation_Vectors.Vector;
@@ -546,7 +544,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Image (V : JSON_Value; Where : String := "Optional_Image")
      return Optional_Image;
-   function Some (Value : Image) return Optional_Image is ((Present => True, Value => Value));
+   function Given (Value : Image) return Optional_Image is ((Present => True, Value => Value));
 
    package Image_Vectors is new Ada.Containers.Vectors (Positive, Image);
    subtype Image_Vector is Image_Vectors.Vector;
@@ -569,7 +567,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Link (V : JSON_Value; Where : String := "Optional_Link")
      return Optional_Link;
-   function Some (Value : Link) return Optional_Link is ((Present => True, Value => Value));
+   function Given (Value : Link) return Optional_Link is ((Present => True, Value => Value));
 
    package Link_Vectors is new Ada.Containers.Vectors (Positive, Link);
    subtype Link_Vector is Link_Vectors.Vector;
@@ -581,7 +579,8 @@ package Exponentialcms.Models is
    function Decode_Optional_String_Vector (V : JSON_Value; Where : String := "Optional_String_Vector")
      return Optional_String_Vector;
 
-   package Optional_String_Vector_Vectors is new Ada.Containers.Vectors (Positive, Optional_String_Vector);
+   package Optional_String_Vector_Vectors is new Ada.Containers.Vectors
+     (Positive, Optional_String_Vector, "=" => Optional_String_Vectors."=");
    subtype Optional_String_Vector_Vector is Optional_String_Vector_Vectors.Vector;
    function Decode_Optional_String_Vector_Vector (V : JSON_Value; Where : String := "Optional_String_Vector_Vector")
      return Optional_String_Vector_Vector;
@@ -602,7 +601,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Matrix (V : JSON_Value; Where : String := "Optional_Matrix")
      return Optional_Matrix;
-   function Some (Value : Matrix) return Optional_Matrix is ((Present => True, Value => Value));
+   function Given (Value : Matrix) return Optional_Matrix is ((Present => True, Value => Value));
 
    package Matrix_Vectors is new Ada.Containers.Vectors (Positive, Matrix);
    subtype Matrix_Vector is Matrix_Vectors.Vector;
@@ -630,7 +629,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Metadata (V : JSON_Value; Where : String := "Optional_Metadata")
      return Optional_Metadata;
-   function Some (Value : Metadata) return Optional_Metadata is ((Present => True, Value => Value));
+   function Given (Value : Metadata) return Optional_Metadata is ((Present => True, Value => Value));
 
    package Metadata_Vectors is new Ada.Containers.Vectors (Positive, Metadata);
    subtype Metadata_Vector is Metadata_Vectors.Vector;
@@ -654,7 +653,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Option (V : JSON_Value; Where : String := "Optional_Option")
      return Optional_Option;
-   function Some (Value : Option) return Optional_Option is ((Present => True, Value => Value));
+   function Given (Value : Option) return Optional_Option is ((Present => True, Value => Value));
 
    package Option_Vectors is new Ada.Containers.Vectors (Positive, Option);
    subtype Option_Vector is Option_Vectors.Vector;
@@ -677,7 +676,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Option_Group (V : JSON_Value; Where : String := "Optional_Option_Group")
      return Optional_Option_Group;
-   function Some (Value : Option_Group) return Optional_Option_Group is ((Present => True, Value => Value));
+   function Given (Value : Option_Group) return Optional_Option_Group is ((Present => True, Value => Value));
 
    package Option_Group_Vectors is new Ada.Containers.Vectors (Positive, Option_Group);
    subtype Option_Group_Vector is Option_Group_Vectors.Vector;
@@ -700,7 +699,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Option_List (V : JSON_Value; Where : String := "Optional_Option_List")
      return Optional_Option_List;
-   function Some (Value : Option_List) return Optional_Option_List is ((Present => True, Value => Value));
+   function Given (Value : Option_List) return Optional_Option_List is ((Present => True, Value => Value));
 
    package Option_List_Vectors is new Ada.Containers.Vectors (Positive, Option_List);
    subtype Option_List_Vector is Option_List_Vectors.Vector;
@@ -733,7 +732,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Price (V : JSON_Value; Where : String := "Optional_Price")
      return Optional_Price;
-   function Some (Value : Price) return Optional_Price is ((Present => True, Value => Value));
+   function Given (Value : Price) return Optional_Price is ((Present => True, Value => Value));
 
    package Price_Vectors is new Ada.Containers.Vectors (Positive, Price);
    subtype Price_Vector is Price_Vectors.Vector;
@@ -766,7 +765,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Problem (V : JSON_Value; Where : String := "Optional_Problem")
      return Optional_Problem;
-   function Some (Value : Problem) return Optional_Problem is ((Present => True, Value => Value));
+   function Given (Value : Problem) return Optional_Problem is ((Present => True, Value => Value));
 
    package Problem_Vectors is new Ada.Containers.Vectors (Positive, Problem);
    subtype Problem_Vector is Problem_Vectors.Vector;
@@ -791,7 +790,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Range_Value (V : JSON_Value; Where : String := "Optional_Range_Value")
      return Optional_Range_Value;
-   function Some (Value : Range_Value) return Optional_Range_Value is ((Present => True, Value => Value));
+   function Given (Value : Range_Value) return Optional_Range_Value is ((Present => True, Value => Value));
 
    package Range_Value_Vectors is new Ada.Containers.Vectors (Positive, Range_Value);
    subtype Range_Value_Vector is Range_Value_Vectors.Vector;
@@ -814,7 +813,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Rating (V : JSON_Value; Where : String := "Optional_Rating")
      return Optional_Rating;
-   function Some (Value : Rating) return Optional_Rating is ((Present => True, Value => Value));
+   function Given (Value : Rating) return Optional_Rating is ((Present => True, Value => Value));
 
    package Rating_Vectors is new Ada.Containers.Vectors (Positive, Rating);
    subtype Rating_Vector is Rating_Vectors.Vector;
@@ -851,7 +850,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Rich_Text_Link (V : JSON_Value; Where : String := "Optional_Rich_Text_Link")
      return Optional_Rich_Text_Link;
-   function Some (Value : Rich_Text_Link) return Optional_Rich_Text_Link is ((Present => True, Value => Value));
+   function Given (Value : Rich_Text_Link) return Optional_Rich_Text_Link is ((Present => True, Value => Value));
 
    package Rich_Text_Link_Vectors is new Ada.Containers.Vectors (Positive, Rich_Text_Link);
    subtype Rich_Text_Link_Vector is Rich_Text_Link_Vectors.Vector;
@@ -880,7 +879,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Rich_Text (V : JSON_Value; Where : String := "Optional_Rich_Text")
      return Optional_Rich_Text;
-   function Some (Value : Rich_Text) return Optional_Rich_Text is ((Present => True, Value => Value));
+   function Given (Value : Rich_Text) return Optional_Rich_Text is ((Present => True, Value => Value));
 
    package Rich_Text_Vectors is new Ada.Containers.Vectors (Positive, Rich_Text);
    subtype Rich_Text_Vector is Rich_Text_Vectors.Vector;
@@ -908,7 +907,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Version_Openapi (V : JSON_Value; Where : String := "Optional_Version_Openapi")
      return Optional_Version_Openapi;
-   function Some (Value : Version_Openapi) return Optional_Version_Openapi is ((Present => True, Value => Value));
+   function Given (Value : Version_Openapi) return Optional_Version_Openapi is ((Present => True, Value => Value));
 
    package Version_Openapi_Vectors is new Ada.Containers.Vectors (Positive, Version_Openapi);
    subtype Version_Openapi_Vector is Version_Openapi_Vectors.Vector;
@@ -932,7 +931,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Version_Graphql (V : JSON_Value; Where : String := "Optional_Version_Graphql")
      return Optional_Version_Graphql;
-   function Some (Value : Version_Graphql) return Optional_Version_Graphql is ((Present => True, Value => Value));
+   function Given (Value : Version_Graphql) return Optional_Version_Graphql is ((Present => True, Value => Value));
 
    package Version_Graphql_Vectors is new Ada.Containers.Vectors (Positive, Version_Graphql);
    subtype Version_Graphql_Vector is Version_Graphql_Vectors.Vector;
@@ -963,7 +962,7 @@ package Exponentialcms.Models is
    end record;
    function Decode_Optional_Version (V : JSON_Value; Where : String := "Optional_Version")
      return Optional_Version;
-   function Some (Value : Version) return Optional_Version is ((Present => True, Value => Value));
+   function Given (Value : Version) return Optional_Version is ((Present => True, Value => Value));
 
    package Version_Vectors is new Ada.Containers.Vectors (Positive, Version);
    subtype Version_Vector is Version_Vectors.Vector;
@@ -981,7 +980,7 @@ package Exponentialcms.Models is
          when False => null;
       end case;
    end record;
-   function Some (Value : Sort) return Optional_Sort is ((Present => True, Value => Value));
+   function Given (Value : Sort) return Optional_Sort is ((Present => True, Value => Value));
 
    --  ASC or DESC (with sort).
    type Order is (ASC, DESC);
@@ -994,7 +993,7 @@ package Exponentialcms.Models is
          when False => null;
       end case;
    end record;
-   function Some (Value : Order) return Optional_Order is ((Present => True, Value => Value));
+   function Given (Value : Order) return Optional_Order is ((Present => True, Value => Value));
 
    --  Get_Field reads the field Name of a content as a value type of the contract: False when the
    --  content has no such field or it is null, Exponentialcms.Decode_Error when it is not that type.

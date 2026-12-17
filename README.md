@@ -56,7 +56,7 @@ procedure Show is
 begin
    declare
       Page  : constant Models.Content_Page :=
-        Client.List_Children (2, Limit => Some (10), Sort => Models.Some (Models.PUBLISHED));
+        Client.List_Children (2, Limit => Given (10), Sort => Models.Given (Models.PUBLISHED));
       Image : Models.Image;
    begin
       for Item of Page.Items loop
@@ -80,8 +80,8 @@ end Show;
 
 - Every operation of the contract is a function of `Exponentialcms.API.Client` (`Get_Content`, `List_Children`,
   `Search`, `Resolve_Path`, `Get_Version` ...): the required parameters come first, the optional ones have
-  defaults: `""` for a string (`Lang`, `Image_Aliases`, `Cursor`, `If_None_Match` ...), and `Some (...)` for
-  a number or a choice (`Limit => Some (10)`, `Order => Models.Some (Models.DESC)`).
+  defaults: `""` for a string (`Lang`, `Image_Aliases`, `Cursor`, `If_None_Match` ...), and `Given (...)` for
+  a number or a choice (`Limit => Given (10)`, `Order => Models.Given (Models.DESC)`).
 - A function gives the record of the contract (`Exponentialcms.Models`). Component names are the contract's names in
   Ada case (`remoteId` is `Remote_Id`; a name that is a reserved word gets `_Value`: the schema `Range` is
   `Range_Value`). A value the contract lets be null or absent is an `Optional_*` record (`Present`, `Value`;

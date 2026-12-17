@@ -37,7 +37,7 @@ begin
          declare
             Page : constant Models.Content_Page :=
               Client.List_Children
-                (Location, Limit => Some (50), Cursor => To_String (Cursor), Diagnostics => Diag'Access);
+                (Location, Limit => Given (50), Cursor => To_String (Cursor), Diagnostics => Diag'Access);
          begin
             for Item of Page.Items loop
                Put_Line (Integer_Image (Item.Id) & ASCII.HT & To_String (Item.Class_Identifier) & ASCII.HT

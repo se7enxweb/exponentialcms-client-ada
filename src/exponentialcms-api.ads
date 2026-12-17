@@ -4,7 +4,7 @@
 --  The operations of the contract: one function of Client per operation.
 --
 --  The required parameters come first; the optional ones have defaults ("" for a string, (Present =>
---  False) for the others; Exponentialcms.Some (2) or Models.Some (Models.NAME) sets one). Meta receives
+--  False) for the others; Exponentialcms.Given (2) or Models.Given (Models.NAME) sets one). Meta receives
 --  the headers of the answer; an error answer raises an exception of Exponentialcms (Not_Found ...)
 --  after filling Diagnostics with its status, problem details and headers.
 
