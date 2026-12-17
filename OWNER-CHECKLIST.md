@@ -6,7 +6,7 @@ source archive. The Alire community index is a separate step: a pull request to
 reviewed by the index maintainers and their CI builds the crate. The crate name `exponentialcms_client` was free in
 the index on 2026-12-16.
 
-**State (2026-12-16): waiting for the owner.** 0.0.1 is a GitHub release; the crate is not in the index yet. Until it
+**State (2026-12-17): waiting for the owner.** 0.0.1 and 0.0.2 are GitHub releases; the crate is not in the index yet. Until it
 is, a project takes it from the repository: `alr with exponentialcms_client --use=<repository URL> --commit=<commit>`.
 
 ## 1. Once: the GitHub account

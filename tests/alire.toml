@@ -1,6 +1,6 @@
 name = "exponentialcms_client_tests"
 description = "Tests of exponentialcms_client against a mock of the API"
-version = "0.0.1"
+version = "0.0.2"
 authors = ["7x (se7enx.com)"]
 maintainers = ["7x <info@se7enx.com>"]
 licenses = "MIT OR LGPL-2.1-or-later OR GPL-2.0-or-later"

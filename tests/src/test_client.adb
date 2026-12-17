@@ -194,7 +194,8 @@ procedure Test_Client is
       Client : constant API.Client := API.Create (Base);
    begin
       declare
-         Content : constant Models.Content := Client.Resolve_Path ("/about/company");
+         --  the alias as urlAlias and as path (the mock wants both)
+         Content : constant Models.Content := Client.Resolve ("/about/company");
       begin
          Check_Equal (To_String (Content.Class_Identifier), "article", "resolved class");
       end;
@@ -213,6 +214,44 @@ procedure Test_Client is
    exception
       when E : others => Unexpected ("resolves, searches and reads the document", E);
    end Resolves_Searches_And_Reads_The_Document;
+
+   procedure Posts_With_And_Without_A_Body (Base : String) is
+      Client : constant API.Client := API.Create (Base);
+      Diag   : aliased Transport.Diagnostics;
+   begin
+      declare
+         Draft : constant Models.Editorial_Version :=
+           Client.Editorial_Drafts_Create
+             (57, Payload => (From_Version => Given (3), Language => Given ("eng-GB")),
+              Diagnostics => Diag'Access);
+      begin
+         Check_Equal (Draft.Version, 4, "the version of the new draft");
+      end;
+      declare
+         Result : constant Models.Editorial_Schedule_Result := Client.Editorial_Drafts_Publish (57, 4);
+      begin
+         Check (Models."=" (Result.Status, Models.published), "published");
+      end;
+      declare
+         Functions : Models.String_Vector;
+      begin
+         Functions.Append (To_Unbounded_String ("content/read"));
+         Functions.Append (To_Unbounded_String ("content/edit"));
+         declare
+            Checks : constant Models.Access_Checks := Client.Access_Check (Functions, Diagnostics => Diag'Access);
+            pragma Unreferenced (Checks);
+         begin
+            Check (False, "a forbidden access check raises Forbidden");
+         end;
+      exception
+         when Forbidden =>
+            Check (Diag.Status = 403, "status 403");
+            Check (Diag.Problem.Present and then Models."=" (Diag.Problem.Value.Code, Models.forbidden),
+                   "code forbidden");
+      end;
+   exception
+      when E : others => Unexpected ("posts with and without a body (" & To_String (Diag.Body_Text) & ")", E);
+   end Posts_With_And_Without_A_Body;
 
    procedure Error_Answers (Base : String) is
       Client : constant API.Client := API.Create (Base);
@@ -305,6 +344,7 @@ begin
          Language_And_Not_Modified (Base);
          Percent_Encodes_Paths (Base);
          Resolves_Searches_And_Reads_The_Document (Base);
+         Posts_With_And_Without_A_Body (Base);
          Error_Answers (Base);
          Transport_Failure;
       end;
