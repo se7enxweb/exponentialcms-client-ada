@@ -25,7 +25,7 @@ jobs:
         run: |
           if [ -n "$(git status --porcelain)" ]; then git status --short | head -40; git diff | head -200; echo "::error::run scripts/generate.sh and commit the result"; exit 1; fi
 
-  # The crate with the newest GNAT of Alire, its tests against the mock of the API, the example and a program
+  # The crate with GNAT 14 of Alire (AWS 25 does not build with GNAT 15 yet), its tests against the mock of the API, the example and a program
   # that takes the crate as a dependency (tests/alire.toml pins it by path, as a project of yours would).
   test:
     runs-on: ubuntu-latest
@@ -38,7 +38,7 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq libssl-dev make
       - uses: alire-project/setup-alire@v6
         with:
-          toolchain: gnat_native gprbuild
+          toolchain: gnat_native^14 gprbuild
       - name: The builds of the dependencies, kept between runs
         uses: actions/cache@v4
         with:

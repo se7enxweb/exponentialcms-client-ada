@@ -12,6 +12,6 @@
 - Added: `Models.Get_Field`, which reads a field of a content as a value type of the contract.
 - Added: The Alire crate `exponentialcms_client`, with a test crate that pins it by path; the example `children`,
   which lists the content below a location page by page.
-- Added: CI validates the contract, checks that the generated client is current, builds the crate with the newest
-  GNAT of Alire and runs the tests and the example against a mock of the API; the Contract workflow regenerates the
+- Added: CI validates the contract, checks that the generated client is current, builds the crate with GNAT 14 of
+  Alire and runs the tests and the example against a mock of the API; the Contract workflow regenerates the
   client from the kernel's current contract and opens a pull request.

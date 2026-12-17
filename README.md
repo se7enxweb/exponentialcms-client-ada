@@ -17,7 +17,8 @@ and opens a pull request.
 
 ## Install
 
-GNAT 12 or later through Alire (CI builds with the newest `gnat_native` of the Alire index on Linux). AWS needs
+GNAT 12 to 14 through Alire (CI builds with `gnat_native` 14 on Linux; AWS 25 of the Alire index does not build
+with GNAT 15 yet). AWS needs
 OpenSSL's development files (`libssl-dev`, `openssl-devel`) and `make`.
 
 Until the crate is in the Alire index, take it from this repository by its tag:
@@ -126,7 +127,7 @@ python3 tests/mock_server.py mock-port.txt &
 cd tests && alr build && bin/test_client fixtures http://127.0.0.1:$(cat ../mock-port.txt)
 ```
 
-CI builds the crate and the tests with the newest GNAT of Alire on Linux, runs the tests and the example against the
+CI builds the crate and the tests with GNAT 14 of Alire on Linux, runs the tests and the example against the
 mock, and builds the consumer program.
 
 ## Your own classes
