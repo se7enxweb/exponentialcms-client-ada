@@ -132,15 +132,15 @@ package body Exponentialcms.Models is
    function Decode_Access_Result_Access_Value (V : JSON_Value; Where : String := "Access_Result_Access_Value")
      return Access_Result_Access_Value
    is
-      Text : constant String := To_String (Decode_String (V, Where));
+      Wire_Value : constant String := To_String (Decode_String (V, Where));
    begin
-      if Text = "yes" then
+      if Wire_Value = "yes" then
          return yes;
       end if;
-      if Text = "limited" then
+      if Wire_Value = "limited" then
          return limited_Value;
       end if;
-      if Text = "no" then
+      if Wire_Value = "no" then
          return no;
       end if;
       return Unknown;
@@ -1011,27 +1011,27 @@ package body Exponentialcms.Models is
    function Decode_Editorial_Content_Result_Status (V : JSON_Value; Where : String := "Editorial_Content_Result_Status")
      return Editorial_Content_Result_Status
    is
-      Text : constant String := To_String (Decode_String (V, Where));
+      Wire_Value : constant String := To_String (Decode_String (V, Where));
    begin
-      if Text = "PUBLISHED" then
+      if Wire_Value = "PUBLISHED" then
          return PUBLISHED;
       end if;
-      if Text = "DRAFT" then
+      if Wire_Value = "DRAFT" then
          return DRAFT;
       end if;
-      if Text = "PENDING" then
+      if Wire_Value = "PENDING" then
          return PENDING;
       end if;
-      if Text = "CANCELLED" then
+      if Wire_Value = "CANCELLED" then
          return CANCELLED;
       end if;
-      if Text = "DONE" then
+      if Wire_Value = "DONE" then
          return DONE;
       end if;
-      if Text = "TRASHED" then
+      if Wire_Value = "TRASHED" then
          return TRASHED;
       end if;
-      if Text = "DELETED" then
+      if Wire_Value = "DELETED" then
          return DELETED;
       end if;
       return Unknown;
@@ -1290,15 +1290,15 @@ package body Exponentialcms.Models is
    function Decode_Editorial_Field_Format (V : JSON_Value; Where : String := "Editorial_Field_Format")
      return Editorial_Field_Format
    is
-      Text : constant String := To_String (Decode_String (V, Where));
+      Wire_Value : constant String := To_String (Decode_String (V, Where));
    begin
-      if Text = "RAW" then
+      if Wire_Value = "RAW" then
          return RAW;
       end if;
-      if Text = "TEXT" then
+      if Wire_Value = "TEXT" then
          return TEXT;
       end if;
-      if Text = "HTML" then
+      if Wire_Value = "HTML" then
          return HTML;
       end if;
       return Unknown;
@@ -1796,21 +1796,21 @@ package body Exponentialcms.Models is
    function Decode_Editorial_Inbox_Item_State (V : JSON_Value; Where : String := "Editorial_Inbox_Item_State")
      return Editorial_Inbox_Item_State
    is
-      Text : constant String := To_String (Decode_String (V, Where));
+      Wire_Value : constant String := To_String (Decode_String (V, Where));
    begin
-      if Text = "waiting" then
+      if Wire_Value = "waiting" then
          return waiting;
       end if;
-      if Text = "approved" then
+      if Wire_Value = "approved" then
          return approved;
       end if;
-      if Text = "denied" then
+      if Wire_Value = "denied" then
          return denied;
       end if;
-      if Text = "open" then
+      if Wire_Value = "open" then
          return open;
       end if;
-      if Text = "closed" then
+      if Wire_Value = "closed" then
          return closed;
       end if;
       return Unknown;
@@ -2007,24 +2007,24 @@ package body Exponentialcms.Models is
    function Decode_Editorial_My_Draft_Status (V : JSON_Value; Where : String := "Editorial_My_Draft_Status")
      return Editorial_My_Draft_Status
    is
-      Text : constant String := To_String (Decode_String (V, Where));
+      Wire_Value : constant String := To_String (Decode_String (V, Where));
    begin
-      if Text = "draft" then
+      if Wire_Value = "draft" then
          return draft;
       end if;
-      if Text = "published" then
+      if Wire_Value = "published" then
          return published;
       end if;
-      if Text = "pending" then
+      if Wire_Value = "pending" then
          return pending;
       end if;
-      if Text = "archived" then
+      if Wire_Value = "archived" then
          return archived;
       end if;
-      if Text = "rejected" then
+      if Wire_Value = "rejected" then
          return rejected;
       end if;
-      if Text = "internal_draft" then
+      if Wire_Value = "internal_draft" then
          return internal_draft;
       end if;
       return Unknown;
@@ -2342,18 +2342,18 @@ package body Exponentialcms.Models is
    function Decode_Editorial_Schedule_Result_Status (V : JSON_Value; Where : String := "Editorial_Schedule_Result_Status")
      return Editorial_Schedule_Result_Status
    is
-      Text : constant String := To_String (Decode_String (V, Where));
+      Wire_Value : constant String := To_String (Decode_String (V, Where));
    begin
-      if Text = "draft" then
+      if Wire_Value = "draft" then
          return draft;
       end if;
-      if Text = "published" then
+      if Wire_Value = "published" then
          return published;
       end if;
-      if Text = "pending" then
+      if Wire_Value = "pending" then
          return pending;
       end if;
-      if Text = "cancelled" then
+      if Wire_Value = "cancelled" then
          return cancelled;
       end if;
       return Unknown;
@@ -2423,24 +2423,24 @@ package body Exponentialcms.Models is
    function Decode_Editorial_Version_Status (V : JSON_Value; Where : String := "Editorial_Version_Status")
      return Editorial_Version_Status
    is
-      Text : constant String := To_String (Decode_String (V, Where));
+      Wire_Value : constant String := To_String (Decode_String (V, Where));
    begin
-      if Text = "draft" then
+      if Wire_Value = "draft" then
          return draft;
       end if;
-      if Text = "published" then
+      if Wire_Value = "published" then
          return published;
       end if;
-      if Text = "pending" then
+      if Wire_Value = "pending" then
          return pending;
       end if;
-      if Text = "archived" then
+      if Wire_Value = "archived" then
          return archived;
       end if;
-      if Text = "rejected" then
+      if Wire_Value = "rejected" then
          return rejected;
       end if;
-      if Text = "internal_draft" then
+      if Wire_Value = "internal_draft" then
          return internal_draft;
       end if;
       return Unknown;
@@ -2564,12 +2564,12 @@ package body Exponentialcms.Models is
    function Decode_Enhanced_Link_Type_Value (V : JSON_Value; Where : String := "Enhanced_Link_Type_Value")
      return Enhanced_Link_Type_Value
    is
-      Text : constant String := To_String (Decode_String (V, Where));
+      Wire_Value : constant String := To_String (Decode_String (V, Where));
    begin
-      if Text = "internal" then
+      if Wire_Value = "internal" then
          return internal;
       end if;
-      if Text = "external" then
+      if Wire_Value = "external" then
          return external;
       end if;
       return Unknown;
@@ -3048,12 +3048,12 @@ package body Exponentialcms.Models is
    function Decode_Media_Aliases_Generation (V : JSON_Value; Where : String := "Media_Aliases_Generation")
      return Media_Aliases_Generation
    is
-      Text : constant String := To_String (Decode_String (V, Where));
+      Wire_Value : constant String := To_String (Decode_String (V, Where));
    begin
-      if Text = "render" then
+      if Wire_Value = "render" then
          return render;
       end if;
-      if Text = "on-demand" then
+      if Wire_Value = "on-demand" then
          return on_demand;
       end if;
       return Unknown;
@@ -3071,12 +3071,12 @@ package body Exponentialcms.Models is
    function Decode_Media_Aliases_Formats_Item (V : JSON_Value; Where : String := "Media_Aliases_Formats_Item")
      return Media_Aliases_Formats_Item
    is
-      Text : constant String := To_String (Decode_String (V, Where));
+      Wire_Value : constant String := To_String (Decode_String (V, Where));
    begin
-      if Text = "webp" then
+      if Wire_Value = "webp" then
          return webp;
       end if;
-      if Text = "avif" then
+      if Wire_Value = "avif" then
          return avif;
       end if;
       return Unknown;
@@ -3500,18 +3500,18 @@ package body Exponentialcms.Models is
    function Decode_Media_Upload_State (V : JSON_Value; Where : String := "Media_Upload_State")
      return Media_Upload_State
    is
-      Text : constant String := To_String (Decode_String (V, Where));
+      Wire_Value : constant String := To_String (Decode_String (V, Where));
    begin
-      if Text = "signed" then
+      if Wire_Value = "signed" then
          return signed;
       end if;
-      if Text = "received" then
+      if Wire_Value = "received" then
          return received;
       end if;
-      if Text = "refused" then
+      if Wire_Value = "refused" then
          return refused;
       end if;
-      if Text = "committed" then
+      if Wire_Value = "committed" then
          return committed;
       end if;
       return Unknown;
@@ -3595,9 +3595,9 @@ package body Exponentialcms.Models is
    function Decode_Media_Upload_Signed_Method (V : JSON_Value; Where : String := "Media_Upload_Signed_Method")
      return Media_Upload_Signed_Method
    is
-      Text : constant String := To_String (Decode_String (V, Where));
+      Wire_Value : constant String := To_String (Decode_String (V, Where));
    begin
-      if Text = "PUT" then
+      if Wire_Value = "PUT" then
          return PUT;
       end if;
       return Unknown;
@@ -3714,66 +3714,66 @@ package body Exponentialcms.Models is
    function Decode_Operation_Problem_Code (V : JSON_Value; Where : String := "Operation_Problem_Code")
      return Operation_Problem_Code
    is
-      Text : constant String := To_String (Decode_String (V, Where));
+      Wire_Value : constant String := To_String (Decode_String (V, Where));
    begin
-      if Text = "bad_request" then
+      if Wire_Value = "bad_request" then
          return bad_request;
       end if;
-      if Text = "closed" then
+      if Wire_Value = "closed" then
          return closed;
       end if;
-      if Text = "conflict" then
+      if Wire_Value = "conflict" then
          return conflict;
       end if;
-      if Text = "contract_violation" then
+      if Wire_Value = "contract_violation" then
          return contract_violation;
       end if;
-      if Text = "disabled" then
+      if Wire_Value = "disabled" then
          return disabled;
       end if;
-      if Text = "forbidden" then
+      if Wire_Value = "forbidden" then
          return forbidden;
       end if;
-      if Text = "insufficient_scope" then
+      if Wire_Value = "insufficient_scope" then
          return insufficient_scope;
       end if;
-      if Text = "internal" then
+      if Wire_Value = "internal" then
          return internal;
       end if;
-      if Text = "invalid" then
+      if Wire_Value = "invalid" then
          return invalid;
       end if;
-      if Text = "last_language" then
+      if Wire_Value = "last_language" then
          return last_language;
       end if;
-      if Text = "locked" then
+      if Wire_Value = "locked" then
          return locked;
       end if;
-      if Text = "main_language" then
+      if Wire_Value = "main_language" then
          return main_language;
       end if;
-      if Text = "no_messages" then
+      if Wire_Value = "no_messages" then
          return no_messages;
       end if;
-      if Text = "not_a_draft" then
+      if Wire_Value = "not_a_draft" then
          return not_a_draft;
       end if;
-      if Text = "not_acceptable" then
+      if Wire_Value = "not_acceptable" then
          return not_acceptable;
       end if;
-      if Text = "not_found" then
+      if Wire_Value = "not_found" then
          return not_found;
       end if;
-      if Text = "rate_limited" then
+      if Wire_Value = "rate_limited" then
          return rate_limited;
       end if;
-      if Text = "too_long" then
+      if Wire_Value = "too_long" then
          return too_long;
       end if;
-      if Text = "unauthorized" then
+      if Wire_Value = "unauthorized" then
          return unauthorized;
       end if;
-      if Text = "unavailable" then
+      if Wire_Value = "unavailable" then
          return unavailable;
       end if;
       return Unknown;
@@ -4063,30 +4063,30 @@ package body Exponentialcms.Models is
    function Decode_Problem_Code (V : JSON_Value; Where : String := "Problem_Code")
      return Problem_Code
    is
-      Text : constant String := To_String (Decode_String (V, Where));
+      Wire_Value : constant String := To_String (Decode_String (V, Where));
    begin
-      if Text = "bad_request" then
+      if Wire_Value = "bad_request" then
          return bad_request;
       end if;
-      if Text = "unauthorized" then
+      if Wire_Value = "unauthorized" then
          return unauthorized;
       end if;
-      if Text = "forbidden" then
+      if Wire_Value = "forbidden" then
          return forbidden;
       end if;
-      if Text = "not_found" then
+      if Wire_Value = "not_found" then
          return not_found;
       end if;
-      if Text = "not_acceptable" then
+      if Wire_Value = "not_acceptable" then
          return not_acceptable;
       end if;
-      if Text = "rate_limited" then
+      if Wire_Value = "rate_limited" then
          return rate_limited;
       end if;
-      if Text = "disabled" then
+      if Wire_Value = "disabled" then
          return disabled;
       end if;
-      if Text = "internal" then
+      if Wire_Value = "internal" then
          return internal;
       end if;
       return Unknown;
@@ -4564,54 +4564,54 @@ package body Exponentialcms.Models is
    end Decode_Version_Vector;
 
    function To_JSON (Item : Editorial_Approval_Approve_Body) return String is
-      Object : constant JSON_Value := Create_Object;
+      Body_Object : constant JSON_Value := Create_Object;
    begin
       if Item.Comment.Present then
-         Set_Field (Object, "comment", Create (Item.Comment.Value));
+         Set_Field (Body_Object, "comment", Create (Item.Comment.Value));
       end if;
-      return Write (Object);
+      return Write (Body_Object);
    end To_JSON;
 
    function To_JSON (Item : Editorial_Approval_Comment_Body) return String is
-      Object : constant JSON_Value := Create_Object;
+      Body_Object : constant JSON_Value := Create_Object;
    begin
       if Item.Text.Present then
-         Set_Field (Object, "text", Create (Item.Text.Value));
+         Set_Field (Body_Object, "text", Create (Item.Text.Value));
       end if;
-      return Write (Object);
+      return Write (Body_Object);
    end To_JSON;
 
    function To_JSON (Item : Editorial_Approval_Reject_Body) return String is
-      Object : constant JSON_Value := Create_Object;
+      Body_Object : constant JSON_Value := Create_Object;
    begin
       if Item.Comment.Present then
-         Set_Field (Object, "comment", Create (Item.Comment.Value));
+         Set_Field (Body_Object, "comment", Create (Item.Comment.Value));
       end if;
-      return Write (Object);
+      return Write (Body_Object);
    end To_JSON;
 
    function To_JSON (Item : Editorial_Content_Create_Body) return String is
-      Object : constant JSON_Value := Create_Object;
+      Body_Object : constant JSON_Value := Create_Object;
    begin
       if Item.Parent_Node_Id.Present then
-         Set_Field (Object, "parentNodeId", Create (Item.Parent_Node_Id.Value));
+         Set_Field (Body_Object, "parentNodeId", Create (Item.Parent_Node_Id.Value));
       end if;
       if Item.Class_Identifier.Present then
-         Set_Field (Object, "classIdentifier", Create (Item.Class_Identifier.Value));
+         Set_Field (Body_Object, "classIdentifier", Create (Item.Class_Identifier.Value));
       end if;
       if Kind (Item.Fields) /= JSON_Null_Type then
-         Set_Field (Object, "fields", Item.Fields);
+         Set_Field (Body_Object, "fields", Item.Fields);
       end if;
       if Item.Language.Present then
-         Set_Field (Object, "language", Create (Item.Language.Value));
+         Set_Field (Body_Object, "language", Create (Item.Language.Value));
       end if;
       if Item.Remote_Id.Present then
-         Set_Field (Object, "remoteId", Create (Item.Remote_Id.Value));
+         Set_Field (Body_Object, "remoteId", Create (Item.Remote_Id.Value));
       end if;
       if Item.Publish.Present then
-         Set_Field (Object, "publish", Create (Item.Publish.Value));
+         Set_Field (Body_Object, "publish", Create (Item.Publish.Value));
       end if;
-      return Write (Object);
+      return Write (Body_Object);
    end To_JSON;
 
    function To_String (Value : Editorial_Inbox_Status) return String is
@@ -4636,81 +4636,81 @@ package body Exponentialcms.Models is
    end To_String;
 
    function To_JSON (Item : Editorial_Location_Remove_Body) return String is
-      Object : constant JSON_Value := Create_Object;
+      Body_Object : constant JSON_Value := Create_Object;
    begin
       if Item.Move_To_Trash.Present then
-         Set_Field (Object, "moveToTrash", Create (Item.Move_To_Trash.Value));
+         Set_Field (Body_Object, "moveToTrash", Create (Item.Move_To_Trash.Value));
       end if;
-      return Write (Object);
+      return Write (Body_Object);
    end To_JSON;
 
    function To_JSON (Item : Editorial_Location_Move_Body) return String is
-      Object : constant JSON_Value := Create_Object;
+      Body_Object : constant JSON_Value := Create_Object;
    begin
       if Item.New_Parent_Node_Id.Present then
-         Set_Field (Object, "newParentNodeId", Create (Item.New_Parent_Node_Id.Value));
+         Set_Field (Body_Object, "newParentNodeId", Create (Item.New_Parent_Node_Id.Value));
       end if;
-      return Write (Object);
+      return Write (Body_Object);
    end To_JSON;
 
    function To_JSON (Item : Editorial_Drafts_Create_Body) return String is
-      Object : constant JSON_Value := Create_Object;
+      Body_Object : constant JSON_Value := Create_Object;
    begin
       if Item.From_Version.Present then
-         Set_Field (Object, "fromVersion", Create (Item.From_Version.Value));
+         Set_Field (Body_Object, "fromVersion", Create (Item.From_Version.Value));
       end if;
       if Item.Language.Present then
-         Set_Field (Object, "language", Create (Item.Language.Value));
+         Set_Field (Body_Object, "language", Create (Item.Language.Value));
       end if;
-      return Write (Object);
+      return Write (Body_Object);
    end To_JSON;
 
    function To_JSON (Item : Editorial_Location_Add_Body) return String is
-      Object : constant JSON_Value := Create_Object;
+      Body_Object : constant JSON_Value := Create_Object;
    begin
       if Item.Parent_Node_Id.Present then
-         Set_Field (Object, "parentNodeId", Create (Item.Parent_Node_Id.Value));
+         Set_Field (Body_Object, "parentNodeId", Create (Item.Parent_Node_Id.Value));
       end if;
-      return Write (Object);
+      return Write (Body_Object);
    end To_JSON;
 
    function To_JSON (Item : Editorial_Lock_Acquire_Body) return String is
-      Object : constant JSON_Value := Create_Object;
+      Body_Object : constant JSON_Value := Create_Object;
    begin
       if Item.Language.Present then
-         Set_Field (Object, "language", Create (Item.Language.Value));
+         Set_Field (Body_Object, "language", Create (Item.Language.Value));
       end if;
-      return Write (Object);
+      return Write (Body_Object);
    end To_JSON;
 
    function To_JSON (Item : Editorial_Lock_Force_Release_Body) return String is
-      Object : constant JSON_Value := Create_Object;
+      Body_Object : constant JSON_Value := Create_Object;
    begin
       if Item.Language.Present then
-         Set_Field (Object, "language", Create (Item.Language.Value));
+         Set_Field (Body_Object, "language", Create (Item.Language.Value));
       end if;
-      return Write (Object);
+      return Write (Body_Object);
    end To_JSON;
 
    function To_JSON (Item : Editorial_Lock_Release_Body) return String is
-      Object : constant JSON_Value := Create_Object;
+      Body_Object : constant JSON_Value := Create_Object;
    begin
       if Item.Language.Present then
-         Set_Field (Object, "language", Create (Item.Language.Value));
+         Set_Field (Body_Object, "language", Create (Item.Language.Value));
       end if;
-      return Write (Object);
+      return Write (Body_Object);
    end To_JSON;
 
    function To_JSON (Item : Editorial_Translation_Add_Body) return String is
-      Object : constant JSON_Value := Create_Object;
+      Body_Object : constant JSON_Value := Create_Object;
    begin
       if Kind (Item.Fields) /= JSON_Null_Type then
-         Set_Field (Object, "fields", Item.Fields);
+         Set_Field (Body_Object, "fields", Item.Fields);
       end if;
       if Item.Publish.Present then
-         Set_Field (Object, "publish", Create (Item.Publish.Value));
+         Set_Field (Body_Object, "publish", Create (Item.Publish.Value));
       end if;
-      return Write (Object);
+      return Write (Body_Object);
    end To_JSON;
 
    function To_String (Value : Editorial_Versions_Status) return String is
@@ -4727,30 +4727,30 @@ package body Exponentialcms.Models is
    end To_String;
 
    function To_JSON (Item : Editorial_Preview_Token_Body) return String is
-      Object : constant JSON_Value := Create_Object;
+      Body_Object : constant JSON_Value := Create_Object;
    begin
       if Item.Language.Present then
-         Set_Field (Object, "language", Create (Item.Language.Value));
+         Set_Field (Body_Object, "language", Create (Item.Language.Value));
       end if;
       if Item.Ttl.Present then
-         Set_Field (Object, "ttl", Create (Item.Ttl.Value));
+         Set_Field (Body_Object, "ttl", Create (Item.Ttl.Value));
       end if;
-      return Write (Object);
+      return Write (Body_Object);
    end To_JSON;
 
    function To_JSON (Item : Editorial_Schedule_Set_Body) return String is
-      Object : constant JSON_Value := Create_Object;
+      Body_Object : constant JSON_Value := Create_Object;
    begin
       if Item.Publish_At.Present then
-         Set_Field (Object, "publishAt", Create (Item.Publish_At.Value));
+         Set_Field (Body_Object, "publishAt", Create (Item.Publish_At.Value));
       end if;
       if Item.Take_Down_At.Present then
-         Set_Field (Object, "takeDownAt", Create (Item.Take_Down_At.Value));
+         Set_Field (Body_Object, "takeDownAt", Create (Item.Take_Down_At.Value));
       end if;
       if Item.Publish.Present then
-         Set_Field (Object, "publish", Create (Item.Publish.Value));
+         Set_Field (Body_Object, "publish", Create (Item.Publish.Value));
       end if;
-      return Write (Object);
+      return Write (Body_Object);
    end To_JSON;
 
    function To_String (Value : Sort) return String is
@@ -4778,57 +4778,57 @@ package body Exponentialcms.Models is
    end To_String;
 
    function To_JSON (Item : Media_Focal_Point_Set_Body) return String is
-      Object : constant JSON_Value := Create_Object;
+      Body_Object : constant JSON_Value := Create_Object;
    begin
       if Item.Version.Present then
-         Set_Field (Object, "version", Create (Item.Version.Value));
+         Set_Field (Body_Object, "version", Create (Item.Version.Value));
       end if;
       if Item.Language.Present then
-         Set_Field (Object, "language", Create (Item.Language.Value));
+         Set_Field (Body_Object, "language", Create (Item.Language.Value));
       end if;
       if Kind (Item.Focal_Point) /= JSON_Null_Type then
-         Set_Field (Object, "focalPoint", Item.Focal_Point);
+         Set_Field (Body_Object, "focalPoint", Item.Focal_Point);
       end if;
       if Kind (Item.Crop) /= JSON_Null_Type then
-         Set_Field (Object, "crop", Item.Crop);
+         Set_Field (Body_Object, "crop", Item.Crop);
       end if;
-      return Write (Object);
+      return Write (Body_Object);
    end To_JSON;
 
    function To_JSON (Item : Media_Upload_Sign_Body) return String is
-      Object : constant JSON_Value := Create_Object;
+      Body_Object : constant JSON_Value := Create_Object;
    begin
       if Item.Content_Id.Present then
-         Set_Field (Object, "contentId", Create (Item.Content_Id.Value));
+         Set_Field (Body_Object, "contentId", Create (Item.Content_Id.Value));
       end if;
       if Item.Version.Present then
-         Set_Field (Object, "version", Create (Item.Version.Value));
+         Set_Field (Body_Object, "version", Create (Item.Version.Value));
       end if;
       if Item.Attribute.Present then
-         Set_Field (Object, "attribute", Create (Item.Attribute.Value));
+         Set_Field (Body_Object, "attribute", Create (Item.Attribute.Value));
       end if;
       if Item.Language.Present then
-         Set_Field (Object, "language", Create (Item.Language.Value));
+         Set_Field (Body_Object, "language", Create (Item.Language.Value));
       end if;
       if Item.Name.Present then
-         Set_Field (Object, "name", Create (Item.Name.Value));
+         Set_Field (Body_Object, "name", Create (Item.Name.Value));
       end if;
       if Item.Type_Value.Present then
-         Set_Field (Object, "type", Create (Item.Type_Value.Value));
+         Set_Field (Body_Object, "type", Create (Item.Type_Value.Value));
       end if;
       if Item.Size.Present then
-         Set_Field (Object, "size", Create (Item.Size.Value));
+         Set_Field (Body_Object, "size", Create (Item.Size.Value));
       end if;
-      return Write (Object);
+      return Write (Body_Object);
    end To_JSON;
 
    function To_JSON (Item : Media_Upload_Commit_Body) return String is
-      Object : constant JSON_Value := Create_Object;
+      Body_Object : constant JSON_Value := Create_Object;
    begin
       if Item.Text.Present then
-         Set_Field (Object, "text", Create (Item.Text.Value));
+         Set_Field (Body_Object, "text", Create (Item.Text.Value));
       end if;
-      return Write (Object);
+      return Write (Body_Object);
    end To_JSON;
 
    function Get_Field (Item : Content; Name : String; Value : out Access_Node) return Boolean is
