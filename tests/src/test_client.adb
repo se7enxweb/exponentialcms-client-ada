@@ -72,7 +72,7 @@ procedure Test_Client is
    begin
       declare
          Content : constant Models.Content :=
-           Models.Decode_Content_Base (Fixture (Directory, "content.json"));
+           Models.Decode_Content (Fixture (Directory, "content.json"));
          Version : constant Models.Version := Models.Decode_Version (Fixture (Directory, "version.json"));
          Page    : constant Models.Content_Page := Models.Decode_Content_Page (Fixture (Directory, "page.json"));
       begin
