@@ -614,10 +614,11 @@ def models_body(contract):
             out.append(f"   function Decode_{name} (V : JSON_Value; Where : String := \"{name}\")")
             out.append(f"     return {name}")
             out.append("   is")
-            out.append("      Text : constant String := To_String (Decode_String (V, Where));")
+            # (a name no enumeration literal takes: TEXT is a value of the contract)
+            out.append("      Wire_Value : constant String := To_String (Decode_String (V, Where));")
             out.append("   begin")
             for value, lit in zip(data["values"], data["literals"]):
-                out.append(f"      if Text = {ada_string(value)} then")
+                out.append(f"      if Wire_Value = {ada_string(value)} then")
                 out.append(f"         return {lit};")
                 out.append("      end if;")
             out.append("      return Unknown;")
@@ -636,19 +637,19 @@ def models_body(contract):
             out.append("")
             out.append(f"   function To_JSON (Item : {name}) return String is")
             if data["components"]:
-                out.append("      Object : constant JSON_Value := Create_Object;")
+                out.append("      Body_Object : constant JSON_Value := Create_Object;")
                 out.append("   begin")
                 for c in data["components"]:
                     key = ada_string(c["name"])
                     field = f"Item.{c['component']}"
                     if c["writer"] == "json":
                         out.append(f"      if Kind ({field}) /= JSON_Null_Type then")
-                        out.append(f"         Set_Field (Object, {key}, {field});")
+                        out.append(f"         Set_Field (Body_Object, {key}, {field});")
                     else:
                         out.append(f"      if {field}.Present then")
-                        out.append(f"         Set_Field (Object, {key}, Create ({field}.Value));")
+                        out.append(f"         Set_Field (Body_Object, {key}, Create ({field}.Value));")
                     out.append("      end if;")
-                out.append("      return Write (Object);")
+                out.append("      return Write (Body_Object);")
             else:
                 out.append("      pragma Unreferenced (Item);")
                 out.append("   begin")
