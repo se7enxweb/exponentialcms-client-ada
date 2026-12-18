@@ -24,7 +24,7 @@ OpenSSL's development files (`libssl-dev`, `openssl-devel`) and `make`.
 Until the crate is in the Alire index, take it from this repository by its tag:
 
 ```sh
-alr with exponentialcms_client --use=https://github.com/se7enxweb/exponentialcms-client-ada --commit=<commit of v0.0.1>
+alr with exponentialcms_client --use=https://github.com/se7enxweb/exponentialcms-client-ada --commit=<commit of v0.0.2>
 ```
 
 Once it is in the index:
@@ -82,6 +82,12 @@ end Show;
   `Search`, `Resolve_Path`, `Get_Version` ...): the required parameters come first, the optional ones have
   defaults: `""` for a string (`Lang`, `Image_Aliases`, `Cursor`, `If_None_Match` ...), and `Given (...)` for
   a number or a choice (`Limit => Given (10)`, `Order => Models.Given (Models.DESC)`).
+- GET, POST and DELETE alike (`Editorial_Drafts_Create`, `Editorial_Drafts_Publish`, `Editorial_Lock_Acquire`,
+  `Media_Upload_Sign`, `Access_Check` ...): a request body is the formal `Payload`, a record of `Exponentialcms.Models`
+  (`Editorial_Drafts_Create_Body` ...) written as JSON with the components that are present. A list parameter is a
+  vector (`Models.String_Vector`), sent comma separated.
+- `Client.Resolve ("/about/company")` sends the alias as `urlAlias` and as the deprecated `path`: a kernel before the
+  6.0.15 contract knows only `path`, a current one takes `urlAlias` when both are sent.
 - A function gives the record of the contract (`Exponentialcms.Models`). Component names are the contract's names in
   Ada case (`remoteId` is `Remote_Id`; a name that is a reserved word gets `_Value`: the schema `Range` is
   `Range_Value`). A value the contract lets be null or absent is an `Optional_*` record (`Present`, `Value`;
@@ -247,7 +253,7 @@ Every client, integration, library and tool with its registry, version and statu
 
 ## Versions
 
-The first version is 0.0.1 (`version` in `alire.toml`). A version is a tag `v<version>` on `main` with a GitHub
+The first version was 0.0.1; the current one is `version` in `alire.toml`. A version is a tag `v<version>` on `main` with a GitHub
 release; a published version is never changed or replaced.
 
 ## Licensing

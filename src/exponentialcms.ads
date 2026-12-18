@@ -11,7 +11,7 @@ with GNATCOLL.JSON;         use GNATCOLL.JSON;
 
 package Exponentialcms is
 
-   Library_Version : constant String := "0.0.1";
+   Library_Version : constant String := "0.0.2";
    --  The version of this client.
 
    Default_User_Agent : constant String := "exponentialcms-client-ada/" & Library_Version;

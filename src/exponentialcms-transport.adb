@@ -114,6 +114,7 @@ package body Exponentialcms.Transport is
       Diag  : access Diagnostics) return JSON_Value
    is
       Token     : constant String := To_String (Self.Bearer_Token);
+      Method    : constant String := (if Length (Item.Method) = 0 then "GET" else To_String (Item.Method));
       Query     : Unbounded_String := Item.Query;
       Headers   : AWS.Headers.List;
       Host      : Unbounded_String;
@@ -145,6 +146,10 @@ package body Exponentialcms.Transport is
       if Length (Item.If_None_Match) > 0 then
          Headers.Add ("If-None-Match", To_String (Item.If_None_Match));
       end if;
+      if Item.Has_Payload and then Method /= "POST" then
+         --  Post takes the content type as an argument; Put and Delete as a header
+         Headers.Add ("Content-Type", "application/json");
+      end if;
 
       Split (Trim_Slashes (To_String (Self.Base_URL)), Host, Path);
       Append (Path, Item.Path);
@@ -163,7 +168,22 @@ package body Exponentialcms.Transport is
                   Persistent => False,
                   Timeouts   => AWS.Client.Timeouts (Each => Self.Timeout),
                   User_Agent => To_String (Self.User_Agent));
-               AWS.Client.Get (Link, Data, URI => To_String (Path), Headers => Headers);
+               if Method = "GET" then
+                  AWS.Client.Get (Link, Data, URI => To_String (Path), Headers => Headers);
+               elsif Method = "POST" then
+                  AWS.Client.Post
+                    (Link, Result => Data, Data => To_String (Item.Payload),
+                     Content_Type => (if Item.Has_Payload then "application/json" else ""),
+                     URI => To_String (Path), Headers => Headers);
+               elsif Method = "PUT" then
+                  AWS.Client.Put (Link, Result => Data, Data => To_String (Item.Payload), URI => To_String (Path),
+                                  Headers => Headers);
+               elsif Method = "DELETE" then
+                  AWS.Client.Delete (Link, Result => Data, Data => To_String (Item.Payload),
+                                     URI => To_String (Path), Headers => Headers);
+               else
+                  raise Transport_Failed with Method & " is not a method AWS.Client sends";
+               end if;
                AWS.Client.Close (Link);
             end;
          exception

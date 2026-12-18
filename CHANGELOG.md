@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.0.2
+
+- Updated: The client is generated from the kernel's core contract `share/api/exponential-core.openapi.json` (schema
+  `32822b8b68a6`, published by se7enxweb/exponential since `d867300022`, before `da5fb4df49c5`), the read API with
+  the editorial, media and access feature sets. The scripts take `CONTRACT=core|extended` (default core).
+- Added: The operations of the editorial, media and access feature sets: drafts, versions, diff, locks, locations,
+  translations, approval, scheduling, preview tokens, uploads, image aliases and focal points, access checks.
+- Updated: `GET /resolve` takes `urlAlias`; `path` is deprecated and still accepted.
+- Updated: `Content` is one object schema instead of an `allOf`, every cacheable GET takes `If-None-Match`, and
+  eztags fields carry `<field>_tags`.
+- Added: Every operation of the contract is generated, not only GET: POST, PUT and DELETE through AWS.Client, with
+  the request body as the formal `Payload`, a record of Models (`<Operation>_Body`) written as JSON with the
+  components that are present. List parameters are vectors, sent comma separated; validation keywords, unions of
+  several shapes and values of several types (as `JSON_Value`), path-level parameters and enumeration values that
+  are not Ada names (`on-demand`, `limited`, `author`) are known to the generator.
+- Added: `Client.Resolve` sends the alias as `urlAlias` and as the deprecated `path` (a kernel before the 6.0.15
+  contract knows only `path`).
+- Updated: `Get_Field` takes a `Content` (and still a `Content_Base`): `Content` is a record of its own now.
+- Added: Tests: a POST with a JSON body, a POST without one, a comma separated list with a 403 problem, `/resolve`
+  with `urlAlias` and `path`.
+
 ## 0.0.1
 
 - Added: The Ada client of the content REST API `/api/content/v1`, generated from the kernel's core contract

@@ -61,6 +61,9 @@ package Exponentialcms.Transport is
       Has_Language          : Boolean := False;
       Has_Image_Aliases     : Boolean := False;
       If_None_Match         : Unbounded_String;
+      Method                : Unbounded_String;  --  GET (also when empty), POST, PUT, PATCH or DELETE
+      Payload               : Unbounded_String;  --  the request body, JSON, when Has_Payload
+      Has_Payload           : Boolean := False;
       Accepts_Language      : Boolean := False;
       Accepts_Image_Aliases : Boolean := False;
    end record;
