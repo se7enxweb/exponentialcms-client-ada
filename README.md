@@ -24,7 +24,7 @@ OpenSSL's development files (`libssl-dev`, `openssl-devel`) and `make`.
 Until the crate is in the Alire index, take it from this repository by its tag:
 
 ```sh
-alr with exponentialcms_client --use=https://github.com/se7enxweb/exponentialcms-client-ada --commit=<commit of v0.0.2>
+alr with exponentialcms_client --use=https://github.com/se7enxweb/exponentialcms-client-ada --commit=13e46ef7f9139ec6ff83f43782a08b672e172e10
 ```
 
 Once it is in the index:
