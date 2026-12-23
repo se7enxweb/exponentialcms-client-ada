@@ -69,7 +69,9 @@ class Handler(BaseHTTPRequestHandler):
                 "created": "2026-12-17T10:00:00+00:00", "modified": "2026-12-17T10:00:00+00:00",
                 "initialLanguage": "eng-GB", "languages": ["eng-GB"]}).encode())
         if path == "/editorial/objects/57/versions/4/publish":
-            if not self.expect(body == b"", f"no body, got {body!r}"):
+            # the contract 07edff7616e8 gives publish an optional body (expectedVersion): a record with every field
+            # left out is the empty object
+            if not self.expect(body in (b"", b"{}"), f"no body or an empty one, got {body!r}"):
                 return
             # no If-Match when the program gives none
             if not self.expect(self.headers.get("If-Match") is None, f"no If-Match, got {self.headers.get('If-Match')}"):
