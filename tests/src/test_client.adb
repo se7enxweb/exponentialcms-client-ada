@@ -222,7 +222,7 @@ procedure Test_Client is
       declare
          Draft : constant Models.Editorial_Version :=
            Client.Editorial_Drafts_Create
-             (57, Payload => (From_Version => Given (3), Language => Given ("eng-GB")),
+             (57, Payload => (From_Version => Given (3), Language => Given ("eng-GB")), If_Match => """c57-3""",
               Diagnostics => Diag'Access);
       begin
          Check_Equal (Draft.Version, 4, "the version of the new draft");

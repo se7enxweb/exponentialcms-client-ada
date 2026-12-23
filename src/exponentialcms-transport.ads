@@ -61,6 +61,7 @@ package Exponentialcms.Transport is
       Has_Language          : Boolean := False;
       Has_Image_Aliases     : Boolean := False;
       If_None_Match         : Unbounded_String;
+      If_Match              : Unbounded_String;  --  the ETag a write is about: 412 when it changed since
       Method                : Unbounded_String;  --  GET (also when empty), POST, PUT, PATCH or DELETE
       Payload               : Unbounded_String;  --  the request body, JSON, when Has_Payload
       Has_Payload           : Boolean := False;
