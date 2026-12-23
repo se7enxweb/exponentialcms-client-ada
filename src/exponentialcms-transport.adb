@@ -146,6 +146,9 @@ package body Exponentialcms.Transport is
       if Length (Item.If_None_Match) > 0 then
          Headers.Add ("If-None-Match", To_String (Item.If_None_Match));
       end if;
+      if Length (Item.If_Match) > 0 then
+         Headers.Add ("If-Match", To_String (Item.If_Match));
+      end if;
       if Item.Has_Payload and then Method /= "POST" then
          --  Post takes the content type as an argument; Put and Delete as a header
          Headers.Add ("Content-Type", "application/json");

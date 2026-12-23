@@ -80,8 +80,8 @@ end Show;
 
 - Every operation of the contract is a function of `Exponentialcms.API.Client` (`Get_Content`, `List_Children`,
   `Search`, `Resolve_Path`, `Get_Version` ...): the required parameters come first, the optional ones have
-  defaults: `""` for a string (`Lang`, `Image_Aliases`, `Cursor`, `If_None_Match` ...), and `Given (...)` for
-  a number or a choice (`Limit => Given (10)`, `Order => Models.Given (Models.DESC)`).
+  defaults: `""` for a string (`Lang`, `Image_Aliases`, `Cursor`, `If_None_Match`, `If_Match` ...), and
+  `Given (...)` for a number or a choice (`Limit => Given (10)`, `Order => Models.Given (Models.DESC)`).
 - GET, POST and DELETE alike (`Editorial_Drafts_Create`, `Editorial_Drafts_Publish`, `Editorial_Lock_Acquire`,
   `Media_Upload_Sign`, `Access_Check` ...): a request body is the formal `Payload`, a record of `Exponentialcms.Models`
   (`Editorial_Drafts_Create_Body` ...) written as JSON with the components that are present. A list parameter is a

@@ -29,6 +29,9 @@ DOC_KEYS = {"description", "format", "minimum", "maximum", "deprecated", "exampl
             "pattern", "minLength", "maxLength", "minItems", "maxItems", "uniqueItems", "exclusiveMinimum",
             "exclusiveMaximum", "multipleOf", "readOnly", "writeOnly", "minProperties", "maxProperties"}
 METHODS = ("get", "post", "put", "patch", "delete")
+# The header parameters the transport sends, by name: the field of Transport.Request that carries each. If-None-Match
+# makes a read conditional (304 when the ETag is current), If-Match a write (412 when what it changes has changed).
+HEADER_FIELDS = {"if-none-match": "If_None_Match", "if-match": "If_Match"}
 ADA_RESERVED = {
     "abort", "abs", "abstract", "accept", "access", "aliased", "all", "and", "array", "at", "begin", "body", "case",
     "constant", "declare", "delay", "delta", "digits", "do", "else", "elsif", "end", "entry", "exception", "exit",
@@ -376,7 +379,7 @@ class Contract:
             fail(f"{where}: a parameter of type {kind} is not known")
         if param["in"] not in ("path", "query", "header"):
             fail(f"{where}: a parameter in {param['in']} is not known")
-        if param["in"] == "header" and param["name"].lower() != "if-none-match":
+        if param["in"] == "header" and param["name"].lower() not in HEADER_FIELDS:
             fail(f"{where}: the header parameter {param['name']} is not known")
         return {
             "name": param["name"],
@@ -868,7 +871,8 @@ def client_body(contract, operations):
                 out.append("      end if;")
         for p in op["params"]:
             if p["in"] == "header":
-                out.append(f"      Request.If_None_Match := To_Unbounded_String ({p['formal']});")
+                field = HEADER_FIELDS[p["name"].lower()]
+                out.append(f"      Request.{field} := To_Unbounded_String ({p['formal']});")
         accepts_language = any(p["in"] == "query" and p["name"] == "lang" for p in op["params"])
         accepts_aliases = any(p["in"] == "query" and p["name"] == "imageAliases" for p in op["params"])
         out.append(f"      Request.Accepts_Language := {'True' if accepts_language else 'False'};")
