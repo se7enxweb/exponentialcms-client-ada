@@ -87,6 +87,41 @@ procedure Test_Client is
       when E : others => Unexpected ("decodes the fixtures", E);
    end Decodes_The_Fixtures;
 
+   procedure Decodes_Nested_Custom_Tags (Directory : String) is
+      Content : constant Models.Content := Models.Decode_Content (Fixture (Directory, "content.json"));
+      Intro   : Models.Rich_Text;
+   begin
+      Check (Models.Get_Field (Content, "intro", Intro), "the intro field");
+      Check_Equal (Long_Long_Integer (Intro.Custom_Tags.Length), 1, "custom tags");
+      declare
+         Factbox : Models.Rich_Text_Custom_Tag := Intro.Custom_Tags.First_Element;
+         Inside  : constant Models.Rich_Text_Custom_Tag_Vector := Models.To_Vector (Factbox.Children);
+      begin
+         Check_Equal (To_String (Factbox.Name), "factbox", "custom tag");
+         Check_Equal (Value_Or (Factbox.Attributes.First_Element.Value), "Facts", "custom tag attribute");
+         Check (not Factbox.Attributes.Last_Element.Value.Present, "a null attribute value");
+         Check_Equal (Long_Long_Integer (Inside.Length), 1, "tags in the custom tag");
+         Check_Equal (To_String (Inside.First_Element.Name), "quote", "the tag in the custom tag");
+         Check_Equal (Value_Or (Inside.First_Element.Text), "Said", "the text of the tag in the custom tag");
+         declare
+            Deepest : constant Models.Rich_Text_Custom_Tag_Vector :=
+              Models.To_Vector (Inside.First_Element.Children);
+         begin
+            Check_Equal (To_String (Deepest.First_Element.Name), "sub", "the tag two levels down");
+            Check (Deepest.First_Element.Children.Is_Empty, "a tag without tags");
+         end;
+         --  A list of tags made from records is the list that was decoded.
+         Check (Models.Rich_Text_Custom_Tag_Nodes."=" (Models.To_Nodes (Inside), Factbox.Children),
+                "To_Nodes gives the same list");
+         Factbox.Children := Models.To_Nodes (Models.Rich_Text_Custom_Tag_Vectors.Empty_Vector);
+         Check (Factbox.Children.Is_Empty, "a tag whose tags were taken out");
+         Check_Equal (Long_Long_Integer (Intro.Custom_Tags.First_Element.Children.Length), 1,
+                      "the copy does not change the original");
+      end;
+   exception
+      when E : others => Unexpected ("decodes nested custom tags", E);
+   end Decodes_Nested_Custom_Tags;
+
    procedure Reads_The_Version (Base : String) is
       Client  : constant API.Client := API.Create (Base, Language => "ger-DE");
       Meta    : aliased Transport.Response_Meta;
@@ -335,6 +370,7 @@ procedure Test_Client is
      (if Ada.Command_Line.Argument_Count >= 1 then Ada.Command_Line.Argument (1) else "../fixtures");
 begin
    Decodes_The_Fixtures (Fixtures);
+   Decodes_Nested_Custom_Tags (Fixtures);
    if Ada.Command_Line.Argument_Count >= 2 then
       declare
          Base : constant String := Ada.Command_Line.Argument (2) & "/api/content/v1";
