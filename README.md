@@ -92,6 +92,7 @@ end Show;
   Ada case (`remoteId` is `Remote_Id`; a name that is a reserved word gets `_Value`: the schema `Range` is
   `Range_Value`). A value the contract lets be null or absent is an `Optional_*` record (`Present`, `Value`;
   `Value_Or` for strings); a list is a vector, empty when the answer has none.
+  The tags inside a custom tag are read with `Models.To_Vector (Tag.Children)`.
 - `Meta => M'Access` (an aliased `Transport.Response_Meta`) receives the headers of the answer: `ETag`,
   `X-Exponential-Schema`, `X-Exponential-Cache-Tags`, `X-Request-Id`, `X-RateLimit-Remaining`, `Retry-After`.
 - `API.Create` takes the base URL, the language and image aliases every request reads unless it sets its own, the

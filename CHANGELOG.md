@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Updated: The client is generated from the kernel's core contract at schema `2d23bd247fa3`: `RichText` carries its
+  custom tags as data (`customTags`: name, attributes, text and the tags inside).
+- Added: The generator knows a schema that holds a list of itself: `Models.Rich_Text_Custom_Tag.Children` is a
+  `Rich_Text_Custom_Tag_Node_Vector`; `Models.To_Vector` gives its records and `Models.To_Nodes` makes one.
+
 ## 0.0.2
 
 - Updated: The client is generated from the kernel's core contract `share/api/exponential-core.openapi.json` (schema

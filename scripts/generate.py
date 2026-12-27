@@ -11,6 +11,10 @@ A request body is a record of Models (<Operation>_Body, Optional_* components an
 the components that are present: the formal Payload. A list parameter is a vector, sent comma separated. A union of
 several shapes, a value of several types and a free object are a JSON_Value.
 
+A schema that holds a list of itself (a custom tag with the tags in it) is a record whose component is a
+<Record>_Node_Vector: an indefinite vector of an abstract type declared before the record, since a vector of the
+record itself needs the complete record. To_Vector gives the records of such a list, To_Nodes makes one.
+
 A construct of the contract this generator does not know is an error, never a guess: when the kernel's contract
 starts using one, CI fails here and the generator learns it in the same pull request.
 """
@@ -142,6 +146,7 @@ class Contract:
         self.names = {}  # lower-case Ada name -> where it was taken
         self.done = {}  # schema key -> Type
         self.busy = set()
+        self.recursive = {}  # Ada name of a record that holds a list of itself -> the Type of that list
         self.optionals = {}
         self.vectors = {}
         self.records = []  # the Types of every record, for Get_Field
@@ -164,7 +169,7 @@ class Contract:
             return self.done[key]
         where = f"components.schemas.{key}"
         if key in self.busy:
-            fail(f"{where}: a schema that contains itself is not known")
+            fail(f"{where}: a schema that contains itself other than in a list is not known")
         self.busy.add(key)
         schema = self.schemas[key]
         name = ada_name(key, TAKEN)
@@ -181,6 +186,20 @@ class Contract:
         self.busy.discard(key)
         self.done[key] = result
         return result
+
+    def nodes(self, schema, where):
+        """The list of a record that is still being declared when `schema` refers to one; else None."""
+        prefix = "#/components/schemas/"
+        key = schema.get("$ref", "")[len(prefix):]
+        if set(schema) != {"$ref"} or key not in self.busy or "allOf" in self.schemas[key]:
+            return None
+        name = ada_name(key, TAKEN)
+        if name not in self.recursive:
+            for taken in (name + "_Node", name + "_Nodes", name + "_Node_Vector", name + "_Element"):
+                self.take(taken, where)
+            self.recursive[name] = Type(name + "_Node_Vector", name + "_Node_Vector")
+            self.decls.append(("nodes", {"name": name}))
+        return self.recursive[name]
 
     def optional(self, inner, where, decode=True):
         if inner.scalar:
@@ -258,6 +277,9 @@ class Contract:
             return BOOLEAN, nullable
         if kind == "array":
             check_keys(schema, {"type", "items"}, where)
+            nodes = self.nodes(schema["items"], where)
+            if nodes:
+                return nodes, nullable
             item, item_nullable = self.value_type(schema["items"], owner, prop + "Item", where + ".items")
             if item_nullable:
                 item = self.optional(item, where)
@@ -299,6 +321,8 @@ class Contract:
         # Every record has its optional and its vector, so Get_Field reads one or a list of it from a content.
         self.optional(result, where)
         self.vector(result, where)
+        if name in self.recursive:
+            self.decls.append(("element", {"name": name}))
         return result
 
     def models(self):
@@ -464,6 +488,7 @@ def models_spec(contract):
         "--  vector, empty when the answer has none. The fields of a content are kept as the JSON object of the",
         "--  answer; Get_Field reads one as a record (or a vector of records) of this package.",
         "",
+        *(["with Ada.Containers.Indefinite_Vectors;"] if contract.recursive else []),
         "with Ada.Containers.Vectors;",
         "",
         "package Exponentialcms.Models is",
@@ -514,6 +539,23 @@ def models_spec(contract):
             out.append(f"   subtype {data['name']} is {data['package']}.Vector;")
             out.append(f"   function Decode_{data['name']} (V : JSON_Value; Where : String := \"{data['name']}\")")
             out.append(f"     return {data['name']};")
+        elif kind == "nodes":
+            name = data["name"]
+            out.append(f"   type {name}_Node is abstract tagged null record;")
+            out.append(f"   package {name}_Nodes is new Ada.Containers.Indefinite_Vectors")
+            out.append(f"     (Positive, {name}_Node'Class);")
+            out.append(f"   subtype {name}_Node_Vector is {name}_Nodes.Vector;")
+            out.append(f"   --  The {name} records in a {name}: To_Vector gives them as a vector of records.")
+            out.append(f"   function Decode_{name}_Node_Vector")
+            out.append(f"     (V : JSON_Value; Where : String := \"{name}_Node_Vector\") return {name}_Node_Vector;")
+        elif kind == "element":
+            name = data["name"]
+            out.append(f"   type {name}_Element is new {name}_Node with record")
+            out.append(f"      Value : Models.{name};")
+            out.append("   end record;")
+            out.append(f"   --  What a {name}_Node_Vector holds.")
+            out.append(f"   function To_Vector (Nodes : {name}_Node_Vector) return {name}_Vector;")
+            out.append(f"   function To_Nodes (Records : {name}_Vector) return {name}_Node_Vector;")
         elif kind == "response_enum":
             out += comment(data["doc"], "   ")
             out.append("   --  A value this client does not know yet is Unknown.")
@@ -589,6 +631,34 @@ def models_body(contract):
             out.append("      end if;")
             out.append(f"      return (Present => True, Value => {data['inner'].decoder()} (V, Where));")
             out.append(f"   end Decode_{name};")
+        elif kind == "nodes":
+            name = data["name"]
+            out.append("")
+            out.append(f"   function Decode_{name}_Node_Vector")
+            out.append(f"     (V : JSON_Value; Where : String := \"{name}_Node_Vector\") return {name}_Node_Vector is")
+            out.append("   begin")
+            out.append(f"      return To_Nodes (Decode_{name}_Vector (V, Where));")
+            out.append(f"   end Decode_{name}_Node_Vector;")
+        elif kind == "element":
+            name = data["name"]
+            out.append("")
+            out.append(f"   function To_Vector (Nodes : {name}_Node_Vector) return {name}_Vector is")
+            out.append(f"      Result : {name}_Vector;")
+            out.append("   begin")
+            out.append("      for Node of Nodes loop")
+            out.append(f"         Result.Append ({name}_Element (Node).Value);")
+            out.append("      end loop;")
+            out.append("      return Result;")
+            out.append("   end To_Vector;")
+            out.append("")
+            out.append(f"   function To_Nodes (Records : {name}_Vector) return {name}_Node_Vector is")
+            out.append(f"      Result : {name}_Node_Vector;")
+            out.append("   begin")
+            out.append("      for Element of Records loop")
+            out.append(f"         Result.Append ({name}_Element'(Value => Element));")
+            out.append("      end loop;")
+            out.append("      return Result;")
+            out.append("   end To_Nodes;")
         elif kind == "vector":
             name = data["name"]
             out.append("")
